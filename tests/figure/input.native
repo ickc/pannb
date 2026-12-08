@@ -1,0 +1,799 @@
+[ Para
+    [ Str "An"
+    , Space
+    , Str "image"
+    , Space
+    , Str "alone"
+    , Space
+    , Str "in"
+    , Space
+    , Str "its"
+    , Space
+    , Str "paragraph,"
+    , Space
+    , Str "as"
+    , Space
+    , Str "panclude"
+    , Space
+    , Str "takes"
+    , Space
+    , Str "it:"
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing
+       [ Plain
+           [ Str "By"
+           , Space
+           , Str "the"
+           , Space
+           , Str "label"
+           , Space
+           , Str "in"
+           , Space
+           , Str "the"
+           , Space
+           , Str "cell\8217s"
+           , Space
+           , Str "code"
+           ]
+       ])
+    [ Div
+        ( "" , [] , [] )
+        [ Plain
+            [ Image
+                ( "" , [] , [] )
+                [ Str "By"
+                , Space
+                , Str "the"
+                , Space
+                , Str "label"
+                , Space
+                , Str "in"
+                , Space
+                , Str "the"
+                , Space
+                , Str "cell\8217s"
+                , Space
+                , Str "code"
+                ]
+                ( "#fig-one" , "" )
+            ]
+        , Div
+            ( "intro" , [ "cell" , "markdown" ] , [] )
+            [ Header
+                1
+                ( "a-notebook" , [] , [] )
+                [ Str "A" , Space , Str "notebook" ]
+            , Para
+                [ Str "Its"
+                , Space
+                , Str "cells"
+                , Space
+                , Str "are"
+                , Space
+                , Str "named"
+                , Space
+                , Str "in"
+                , Space
+                , Str "three"
+                , Space
+                , Str "ways."
+                ]
+            ]
+        , Div
+            ( "first"
+            , [ "cell" , "code" ]
+            , [ ( "execution_count" , "1" ) ]
+            )
+            [ CodeBlock
+                ( "" , [ "python" ] , [] )
+                "#| label: fig-one\n#| fig-cap: \"A caption of the notebook's own\"\nplot()"
+            , Div
+                ( "" , [ "output" , "stream" , "stdout" ] , [] )
+                [ CodeBlock ( "" , [] , [] ) "no image here\n" ]
+            , Div
+                ( "" , [ "output" , "display_data" ] , [] )
+                [ Para
+                    [ Image
+                        ( ""
+                        , []
+                        , [ ( "height" , "50" ) , ( "width" , "100" ) ]
+                        )
+                        []
+                        ( "7e1d1baee823d5e715489481afbf20a8f1c06ba7.png"
+                        , ""
+                        )
+                    ]
+                , Para
+                    [ Image
+                        ( "" , [] , [] )
+                        []
+                        ( "36ca0fff743806d857356dd84e3bcc37b5cb72fa.svg"
+                        , ""
+                        )
+                    ]
+                , RawBlock (Format "html") "<div>a live figure</div>"
+                , CodeBlock ( "" , [] , [] ) "<Figure>"
+                ]
+            ]
+        , Div
+            ( "fig-two"
+            , [ "cell" , "code" ]
+            , [ ( "execution_count" , "1" ) ]
+            )
+            [ CodeBlock ( "" , [ "python" ] , [] ) "plot_again()"
+            , Div
+                ( "" , [ "output" , "display_data" ] , [] )
+                [ Para
+                    [ Image
+                        ( "" , [] , [] )
+                        []
+                        ( "3443c4612b35010189e06638b807723c6ab2db65.svg"
+                        , ""
+                        )
+                    ]
+                , CodeBlock ( "" , [] , [] ) "<Figure 2>"
+                ]
+            ]
+        , Div
+            ( "third"
+            , [ "cell" , "code" ]
+            , [ ( "execution_count" , "1" )
+              , ( "tags" , "[\"fig-three\",\"hide-input\"]" )
+              ]
+            )
+            [ CodeBlock ( "" , [ "python" ] , [] ) "plot_more()"
+            , Div
+                ( "" , [ "output" , "display_data" ] , [] )
+                [ Para
+                    [ Image
+                        ( "" , [] , [] )
+                        []
+                        ( "3443c4612b35010189e06638b807723c6ab2db65.svg"
+                        , ""
+                        )
+                    ]
+                , CodeBlock ( "" , [] , [] ) "<Figure 2>"
+                ]
+            ]
+        , Div
+            ( "quiet"
+            , [ "cell" , "code" ]
+            , [ ( "execution_count" , "1" ) ]
+            )
+            [ CodeBlock
+                ( "" , [ "python" ] , [] )
+                "#| label: fig-none\nprint('no image here')"
+            , Div
+                ( "" , [ "output" , "stream" , "stdout" ] , [] )
+                [ CodeBlock ( "" , [] , [] ) "no image here\n" ]
+            ]
+        ]
+    ]
+, Para
+    [ Str "Several"
+    , Space
+    , Str "from"
+    , Space
+    , Str "one"
+    , Space
+    , Str "include,"
+    , Space
+    , Str "in"
+    , Space
+    , Str "a"
+    , Space
+    , Str "div"
+    , Space
+    , Str "the"
+    , Space
+    , Str "author"
+    , Space
+    , Str "wrote,"
+    , Space
+    , Str "which"
+    , Space
+    , Str "stays:"
+    ]
+, Div
+    ( "several" , [ "figures" ] , [] )
+    [ Figure
+        ( "two" , [] , [] )
+        (Caption
+           Nothing
+           [ Plain
+               [ Str "By"
+               , Space
+               , Str "the"
+               , Space
+               , Str "cell\8217s"
+               , Space
+               , Str "identifier"
+               ]
+           ])
+        [ Plain
+            [ Image
+                ( "" , [] , [ ( "width" , "80%" ) ] )
+                [ Str "By"
+                , Space
+                , Str "the"
+                , Space
+                , Str "cell\8217s"
+                , Space
+                , Str "identifier"
+                ]
+                ( "#fig-two" , "" )
+            ]
+        ]
+    , Figure
+        ( "" , [] , [] )
+        (Caption
+           Nothing
+           [ Plain [ Str "By" , Space , Str "a" , Space , Str "tag" ]
+           ])
+        [ Plain
+            [ Image
+                ( "" , [] , [] )
+                [ Str "By" , Space , Str "a" , Space , Str "tag" ]
+                ( "#fig-three" , "" )
+            ]
+        ]
+    , Figure
+        ( "" , [] , [] )
+        (Caption
+           Nothing
+           [ Plain
+               [ Str "The"
+               , Space
+               , Str "format"
+               , Space
+               , Str "named"
+               ]
+           ])
+        [ Plain
+            [ Image
+                ( "" , [] , [ ( "type" , "image/png" ) ] )
+                [ Str "The"
+                , Space
+                , Str "format"
+                , Space
+                , Str "named"
+                ]
+                ( "#fig-one" , "" )
+            ]
+        ]
+    , Figure
+        ( "" , [] , [] )
+        (Caption
+           Nothing
+           [ Plain
+               [ Str "The"
+               , Space
+               , Str "size"
+               , Space
+               , Str "given"
+               , Space
+               , Str "here"
+               , Space
+               , Str "wins"
+               ]
+           ])
+        [ Plain
+            [ Image
+                ( ""
+                , []
+                , [ ( "type" , "image/png" ) , ( "width" , "30" ) ]
+                )
+                [ Str "The"
+                , Space
+                , Str "size"
+                , Space
+                , Str "given"
+                , Space
+                , Str "here"
+                , Space
+                , Str "wins"
+                ]
+                ( "#fig-one" , "" )
+            ]
+        ]
+    , Div
+        ( "intro" , [ "cell" , "markdown" ] , [] )
+        [ Header
+            1
+            ( "a-notebook" , [] , [] )
+            [ Str "A" , Space , Str "notebook" ]
+        , Para
+            [ Str "Its"
+            , Space
+            , Str "cells"
+            , Space
+            , Str "are"
+            , Space
+            , Str "named"
+            , Space
+            , Str "in"
+            , Space
+            , Str "three"
+            , Space
+            , Str "ways."
+            ]
+        ]
+    , Div
+        ( "first"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" ) ]
+        )
+        [ CodeBlock
+            ( "" , [ "python" ] , [] )
+            "#| label: fig-one\n#| fig-cap: \"A caption of the notebook's own\"\nplot()"
+        , Div
+            ( "" , [ "output" , "stream" , "stdout" ] , [] )
+            [ CodeBlock ( "" , [] , [] ) "no image here\n" ]
+        , Div
+            ( "" , [ "output" , "display_data" ] , [] )
+            [ Para
+                [ Image
+                    ( ""
+                    , []
+                    , [ ( "height" , "50" ) , ( "width" , "100" ) ]
+                    )
+                    []
+                    ( "7e1d1baee823d5e715489481afbf20a8f1c06ba7.png"
+                    , ""
+                    )
+                ]
+            , Para
+                [ Image
+                    ( "" , [] , [] )
+                    []
+                    ( "36ca0fff743806d857356dd84e3bcc37b5cb72fa.svg"
+                    , ""
+                    )
+                ]
+            , RawBlock (Format "html") "<div>a live figure</div>"
+            , CodeBlock ( "" , [] , [] ) "<Figure>"
+            ]
+        ]
+    , Div
+        ( "fig-two"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" ) ]
+        )
+        [ CodeBlock ( "" , [ "python" ] , [] ) "plot_again()"
+        , Div
+            ( "" , [ "output" , "display_data" ] , [] )
+            [ Para
+                [ Image
+                    ( "" , [] , [] )
+                    []
+                    ( "3443c4612b35010189e06638b807723c6ab2db65.svg"
+                    , ""
+                    )
+                ]
+            , CodeBlock ( "" , [] , [] ) "<Figure 2>"
+            ]
+        ]
+    , Div
+        ( "third"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" )
+          , ( "tags" , "[\"fig-three\",\"hide-input\"]" )
+          ]
+        )
+        [ CodeBlock ( "" , [ "python" ] , [] ) "plot_more()"
+        , Div
+            ( "" , [ "output" , "display_data" ] , [] )
+            [ Para
+                [ Image
+                    ( "" , [] , [] )
+                    []
+                    ( "3443c4612b35010189e06638b807723c6ab2db65.svg"
+                    , ""
+                    )
+                ]
+            , CodeBlock ( "" , [] , [] ) "<Figure 2>"
+            ]
+        ]
+    , Div
+        ( "quiet"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" ) ]
+        )
+        [ CodeBlock
+            ( "" , [ "python" ] , [] )
+            "#| label: fig-none\nprint('no image here')"
+        , Div
+            ( "" , [ "output" , "stream" , "stdout" ] , [] )
+            [ CodeBlock ( "" , [] , [] ) "no image here\n" ]
+        ]
+    ]
+, Para
+    [ Str "What"
+    , Space
+    , Str "cannot"
+    , Space
+    , Str "be"
+    , Space
+    , Str "found"
+    , Space
+    , Str "is"
+    , Space
+    , Str "left"
+    , Space
+    , Str "as"
+    , Space
+    , Str "it"
+    , Space
+    , Str "was,"
+    , Space
+    , Str "with"
+    , Space
+    , Str "a"
+    , Space
+    , Str "warning:"
+    ]
+, Div
+    ( "" , [] , [] )
+    [ Figure
+        ( "" , [] , [] )
+        (Caption
+           Nothing
+           [ Plain
+               [ Str "No" , Space , Str "such" , Space , Str "cell" ]
+           ])
+        [ Plain
+            [ Image
+                ( "" , [] , [] )
+                [ Str "No" , Space , Str "such" , Space , Str "cell" ]
+                ( "#fig-nothing" , "" )
+            ]
+        ]
+    , Figure
+        ( "" , [] , [] )
+        (Caption
+           Nothing
+           [ Plain
+               [ Str "No"
+               , Space
+               , Str "image"
+               , Space
+               , Str "in"
+               , Space
+               , Str "the"
+               , Space
+               , Str "cell"
+               ]
+           ])
+        [ Plain
+            [ Image
+                ( "" , [] , [] )
+                [ Str "No"
+                , Space
+                , Str "image"
+                , Space
+                , Str "in"
+                , Space
+                , Str "the"
+                , Space
+                , Str "cell"
+                ]
+                ( "#fig-none" , "" )
+            ]
+        ]
+    , Figure
+        ( "" , [] , [] )
+        (Caption
+           Nothing
+           [ Plain
+               [ Str "No" , Space , Str "such" , Space , Str "format" ]
+           ])
+        [ Plain
+            [ Image
+                ( "" , [] , [ ( "type" , "image/png" ) ] )
+                [ Str "No" , Space , Str "such" , Space , Str "format" ]
+                ( "#fig-two" , "" )
+            ]
+        ]
+    , Figure
+        ( "" , [] , [] )
+        (Caption
+           Nothing
+           [ Plain
+               [ Str "An" , Space , Str "unknown" , Space , Str "type" ]
+           ])
+        [ Plain
+            [ Image
+                ( "" , [] , [ ( "type" , "text/html" ) ] )
+                [ Str "An"
+                , Space
+                , Str "unknown"
+                , Space
+                , Str "type"
+                ]
+                ( "#fig-one" , "" )
+            ]
+        ]
+    , Div
+        ( "intro" , [ "cell" , "markdown" ] , [] )
+        [ Header
+            1
+            ( "a-notebook" , [] , [] )
+            [ Str "A" , Space , Str "notebook" ]
+        , Para
+            [ Str "Its"
+            , Space
+            , Str "cells"
+            , Space
+            , Str "are"
+            , Space
+            , Str "named"
+            , Space
+            , Str "in"
+            , Space
+            , Str "three"
+            , Space
+            , Str "ways."
+            ]
+        ]
+    , Div
+        ( "first"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" ) ]
+        )
+        [ CodeBlock
+            ( "" , [ "python" ] , [] )
+            "#| label: fig-one\n#| fig-cap: \"A caption of the notebook's own\"\nplot()"
+        , Div
+            ( "" , [ "output" , "stream" , "stdout" ] , [] )
+            [ CodeBlock ( "" , [] , [] ) "no image here\n" ]
+        , Div
+            ( "" , [ "output" , "display_data" ] , [] )
+            [ Para
+                [ Image
+                    ( ""
+                    , []
+                    , [ ( "height" , "50" ) , ( "width" , "100" ) ]
+                    )
+                    []
+                    ( "7e1d1baee823d5e715489481afbf20a8f1c06ba7.png"
+                    , ""
+                    )
+                ]
+            , Para
+                [ Image
+                    ( "" , [] , [] )
+                    []
+                    ( "36ca0fff743806d857356dd84e3bcc37b5cb72fa.svg"
+                    , ""
+                    )
+                ]
+            , RawBlock (Format "html") "<div>a live figure</div>"
+            , CodeBlock ( "" , [] , [] ) "<Figure>"
+            ]
+        ]
+    , Div
+        ( "fig-two"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" ) ]
+        )
+        [ CodeBlock ( "" , [ "python" ] , [] ) "plot_again()"
+        , Div
+            ( "" , [ "output" , "display_data" ] , [] )
+            [ Para
+                [ Image
+                    ( "" , [] , [] )
+                    []
+                    ( "3443c4612b35010189e06638b807723c6ab2db65.svg"
+                    , ""
+                    )
+                ]
+            , CodeBlock ( "" , [] , [] ) "<Figure 2>"
+            ]
+        ]
+    , Div
+        ( "third"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" )
+          , ( "tags" , "[\"fig-three\",\"hide-input\"]" )
+          ]
+        )
+        [ CodeBlock ( "" , [ "python" ] , [] ) "plot_more()"
+        , Div
+            ( "" , [ "output" , "display_data" ] , [] )
+            [ Para
+                [ Image
+                    ( "" , [] , [] )
+                    []
+                    ( "3443c4612b35010189e06638b807723c6ab2db65.svg"
+                    , ""
+                    )
+                ]
+            , CodeBlock ( "" , [] , [] ) "<Figure 2>"
+            ]
+        ]
+    , Div
+        ( "quiet"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" ) ]
+        )
+        [ CodeBlock
+            ( "" , [ "python" ] , [] )
+            "#| label: fig-none\nprint('no image here')"
+        , Div
+            ( "" , [ "output" , "stream" , "stdout" ] , [] )
+            [ CodeBlock ( "" , [] , [] ) "no image here\n" ]
+        ]
+    ]
+, Para
+    [ Str "A"
+    , Space
+    , Str "notebook"
+    , Space
+    , Str "included"
+    , Space
+    , Str "whole,"
+    , Space
+    , Str "with"
+    , Space
+    , Str "no"
+    , Space
+    , Str "image"
+    , Space
+    , Str "asking"
+    , Space
+    , Str "for"
+    , Space
+    , Str "a"
+    , Space
+    , Str "figure,"
+    , Space
+    , Str "is"
+    , Space
+    , Str "not"
+    , Space
+    , Str "this"
+    , SoftBreak
+    , Str "filter\8217s:"
+    ]
+, Div
+    ( "" , [] , [] )
+    [ Para
+        [ Str "An"
+        , Space
+        , Str "image"
+        , Space
+        , Str "that"
+        , Space
+        , Str "names"
+        , Space
+        , Str "a"
+        , Space
+        , Str "file"
+        , Space
+        , Str "is"
+        , Space
+        , Str "no"
+        , Space
+        , Str "request:"
+        , Space
+        , Image
+            ( "" , [] , [] )
+            [ Str "a" , Space , Str "file" ]
+            ( "picture.png" , "" )
+        , Str "."
+        ]
+    , Div
+        ( "intro" , [ "cell" , "markdown" ] , [] )
+        [ Header
+            1
+            ( "a-notebook" , [] , [] )
+            [ Str "A" , Space , Str "notebook" ]
+        , Para
+            [ Str "Its"
+            , Space
+            , Str "cells"
+            , Space
+            , Str "are"
+            , Space
+            , Str "named"
+            , Space
+            , Str "in"
+            , Space
+            , Str "three"
+            , Space
+            , Str "ways."
+            ]
+        ]
+    , Div
+        ( "first"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" ) ]
+        )
+        [ CodeBlock
+            ( "" , [ "python" ] , [] )
+            "#| label: fig-one\n#| fig-cap: \"A caption of the notebook's own\"\nplot()"
+        , Div
+            ( "" , [ "output" , "stream" , "stdout" ] , [] )
+            [ CodeBlock ( "" , [] , [] ) "no image here\n" ]
+        , Div
+            ( "" , [ "output" , "display_data" ] , [] )
+            [ Para
+                [ Image
+                    ( ""
+                    , []
+                    , [ ( "height" , "50" ) , ( "width" , "100" ) ]
+                    )
+                    []
+                    ( "7e1d1baee823d5e715489481afbf20a8f1c06ba7.png"
+                    , ""
+                    )
+                ]
+            , Para
+                [ Image
+                    ( "" , [] , [] )
+                    []
+                    ( "36ca0fff743806d857356dd84e3bcc37b5cb72fa.svg"
+                    , ""
+                    )
+                ]
+            , RawBlock (Format "html") "<div>a live figure</div>"
+            , CodeBlock ( "" , [] , [] ) "<Figure>"
+            ]
+        ]
+    , Div
+        ( "fig-two"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" ) ]
+        )
+        [ CodeBlock ( "" , [ "python" ] , [] ) "plot_again()"
+        , Div
+            ( "" , [ "output" , "display_data" ] , [] )
+            [ Para
+                [ Image
+                    ( "" , [] , [] )
+                    []
+                    ( "3443c4612b35010189e06638b807723c6ab2db65.svg"
+                    , ""
+                    )
+                ]
+            , CodeBlock ( "" , [] , [] ) "<Figure 2>"
+            ]
+        ]
+    , Div
+        ( "third"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" )
+          , ( "tags" , "[\"fig-three\",\"hide-input\"]" )
+          ]
+        )
+        [ CodeBlock ( "" , [ "python" ] , [] ) "plot_more()"
+        , Div
+            ( "" , [ "output" , "display_data" ] , [] )
+            [ Para
+                [ Image
+                    ( "" , [] , [] )
+                    []
+                    ( "3443c4612b35010189e06638b807723c6ab2db65.svg"
+                    , ""
+                    )
+                ]
+            , CodeBlock ( "" , [] , [] ) "<Figure 2>"
+            ]
+        ]
+    , Div
+        ( "quiet"
+        , [ "cell" , "code" ]
+        , [ ( "execution_count" , "1" ) ]
+        )
+        [ CodeBlock
+            ( "" , [ "python" ] , [] )
+            "#| label: fig-none\nprint('no image here')"
+        , Div
+            ( "" , [ "output" , "stream" , "stdout" ] , [] )
+            [ CodeBlock ( "" , [] , [] ) "no image here\n" ]
+        ]
+    ]
+]

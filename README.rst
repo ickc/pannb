@@ -4,7 +4,7 @@
 pannb—pandoc filter for ipynb
 =============================
 
-:Date:   January 25, 2022
+:Date: December 8, 2026
 
 .. contents::
    :depth: 3
@@ -27,14 +27,43 @@ Pandoc supports ipynb format. What this does is add support of
 2. filter out the Python code block
 3. convert raw block to native pandoc AST, e.g.
 
-   -  if a cell outputs HTML, then it is an HTML raw block by default, meaning only HTML-like output formats contains these output cells. This filter convert them using pandoc itself to native pandoc AST so that any output formats will contains the same output.
+   - if a cell outputs HTML, then it is an HTML raw block by default, meaning only HTML-like output formats contains these output cells. This filter convert them using pandoc itself to native pandoc AST so that any output formats will contains the same output.
 
 These 3 filters are implemented as 3 individual functions, so that you can cherry-pick your own combinations (See `API doc <https://ickc.github.io/pannb/api/pannb/>`__). The command line program ``pannb`` have all 3 included.
+
+Figures from a notebook, in another document
+============================================
+
+``pannb-figure.lua`` is a pandoc Lua filter of its own (it needs neither Python nor panflute; pandoc 3.1.1 or later). With `panclude <https://github.com/ickc/panclude>`__, which reads the notebook, a document takes figures from a notebook’s outputs:
+
+.. code:: markdown
+
+   ![The fit, and its bands](#fig-bands){include="analysis.ipynb"}
+
+   ::: {include="analysis.ipynb"}
+   ![Several from one notebook](#fig-pairs){width=80%}
+
+   ![The same as a bitmap](#fig-bands){type="image/png"}
+   :::
+
+.. code:: bash
+
+   pandoc -L panclude.lua -L pannb-figure.lua post.md -o post.html --extract-media=media
+
+panclude puts the notebook’s cells in the div (the first form is its shorthand for a div around the image). This filter then gives each image whose target is ``#LABEL`` the image of that cell’s output, and drops the cells: what is left is an ordinary figure, its caption, identifier and attributes those written in the document.
+
+- A cell is named by its identifier (``"id"`` in the notebook), by a ``#| label: LABEL`` line at the top of its code, or by one of its tags; they are tried in that order.
+- An output may come in several formats. ``type="image/png"`` (the notebook’s own name for a format, its MIME type: also ``image/svg+xml``, ``image/jpeg``, ``image/gif``, ``application/pdf``) names one. Without it the filter takes the best for the format being written: SVG, PNG, JPEG, GIF, PDF for HTML and most others; PDF, PNG, JPEG first for LaTeX; PNG, JPEG first for docx, odt and pptx.
+- The size the notebook records for the output is kept unless the image gives a ``width`` or ``height``.
+- When there is no such cell, image or format, the image is left as it was, with a warning (``--fail-if-warnings`` makes it an error).
+- A notebook included whole, in a div with no such image, is left alone.
+
+The filter reads no file, runs no program and calls no reader: it only rearranges what panclude put in the document, so it is as safe as the document.
 
 Example
 =======
 
-See ```docs/example.ipynb`` <https://github.com/ickc/pannb/blob/main/docs/example.ipynb>`__ for the input notebook and its `output without the filter <https://ickc.github.io/pannb/example/>`__ and `output with the filter <https://ickc.github.io/pannb/example-output/>`__.
+See `example.ipynb <https://github.com/ickc/pannb/blob/main/docs/example.ipynb>`__ for the input notebook and its `output without the filter <https://ickc.github.io/pannb/example/>`__ and `output with the filter <https://ickc.github.io/pannb/example-output/>`__.
 
 Supported pandoc versions
 =========================
