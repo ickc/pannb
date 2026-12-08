@@ -59,7 +59,7 @@ def cells(node):
     return 0
 
 
-def filtered(to):
+def filtered(to, source="input.native"):
     """The document after the filter, when pandoc writes the format `to`."""
     with tempfile.TemporaryDirectory() as tmp:
         # a second filter keeps the AST the first one made: pandoc then writes `to`
@@ -73,7 +73,7 @@ def filtered(to):
             "end\n"
         )
         log = pathlib.Path(tmp) / "log.json"
-        done = run("-f", "native", "input.native", "-L", str(FILTER), "-L", str(keep), "-t", to, "-o", str(pathlib.Path(tmp) / "out"), f"--log={log}")
+        done = run("-f", "native", str(source), "-L", str(FILTER), "-L", str(keep), "-t", to, "-o", str(pathlib.Path(tmp) / "out"), f"--log={log}")
         # the filter's warnings are in pandoc's log, or, before pandoc 3.2, on standard error
         warnings = [entry.get("message", entry.get("pretty")) for entry in json.loads(log.read_text()) if entry["verbosity"] == "WARNING"]
         warnings += [line for line in done.stderr.splitlines() if line.startswith("[WARNING] pannb-figure")]
@@ -106,6 +106,19 @@ class TestFigure(unittest.TestCase):
             with self.subTest(to=to):
                 got, _ = filtered(to)
                 self.assertEqual(images(got)[:3], [first, SVG_TWO, SVG_TWO])
+
+    def test_default_image_extension(self):
+        # pandoc's reader adds --default-image-extension to "#LABEL" too
+        text = (HERE / "input.native").read_text()
+        with tempfile.TemporaryDirectory() as tmp:
+            source = pathlib.Path(tmp) / "input.native"
+            for label in ("fig-one", "fig-two", "fig-three"):
+                text = text.replace(f'"#{label}"', f'"#{label}.png"')
+            source.write_text(text)
+            got, warnings = filtered("native", source)
+        expected = blocks("expected.native")
+        self.assertEqual(images(got)[:5], images(expected)[:5])
+        self.assertTrue(any('no cell is named "fig-nothing"' in w for w in warnings))
 
     def test_the_whole_notebook_is_left(self):
         before = blocks("input.native")

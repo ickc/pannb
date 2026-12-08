@@ -52,7 +52,7 @@ Figures from a notebook, in another document
 
 panclude puts the notebook’s cells in the div (the first form is its shorthand for a div around the image). This filter then gives each image whose target is ``#LABEL`` the image of that cell’s output, and drops the cells: what is left is an ordinary figure, its caption, identifier and attributes those written in the document.
 
-- A cell is named by its identifier (``"id"`` in the notebook), by a ``#| label: LABEL`` line at the top of its code, or by one of its tags; they are tried in that order.
+- A cell is named by its identifier (``"id"`` in the notebook), by a ``#| label: LABEL`` line at the top of its code, or by one of its tags; they are tried in that order. Where pandoc is run with ``--default-image-extension`` (Quarto sets one), its reader adds the extension to ``#LABEL`` as to any target without one: a label that names no cell is tried again without its extension.
 - An output may come in several formats. ``type="image/png"`` (the notebook’s own name for a format, its MIME type: also ``image/svg+xml``, ``image/jpeg``, ``image/gif``, ``application/pdf``) names one. Without it the filter takes the best for the format being written: SVG, PNG, JPEG, GIF, PDF for HTML and most others; PDF, PNG, JPEG first for LaTeX; PNG, JPEG first for docx, odt and pptx.
 - The size the notebook records for the output is kept unless the image gives a ``width`` or ``height``.
 - When there is no such cell, image or format, the image is left as it was, with a warning (``--fail-if-warnings`` makes it an error).

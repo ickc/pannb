@@ -137,6 +137,14 @@ end
 local function resolve(image, label, cells)
   local cell = find_cell(cells, label)
   if not cell then
+    -- pandoc's reader adds --default-image-extension to a target that
+    -- has no extension, a fragment's too: "#fig-bands" comes as
+    -- "#fig-bands.png" where one is set (Quarto sets one)
+    local bare = label:match('^(.+)%.[^./]+$')
+    cell = bare and find_cell(cells, bare)
+    if cell then label = bare end
+  end
+  if not cell then
     warn(('no cell is named "%s"'):format(label))
     return nil
   end
