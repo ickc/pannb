@@ -1,5 +1,6 @@
 # Revision history for `pannb`
 
+- Unreleased: `pannb-figure.lua`, a pandoc Lua filter that, after [panclude](https://github.com/ickc/panclude) has included a notebook, gives an image whose target is `#LABEL` the image of that cell's output.
 - v0.1.3: fix `README.rst`: use hard-coded links to guarantee it compiles everywhere (including PyPI)
 - v0.1.2: minor improvements
     - support pandoc 2.17 and drop older pandoc: improvements in ipynb handling made in upstream. See [pandoc 2.17 release notes](https://github.com/jgm/pandoc/releases/tag/2.17).

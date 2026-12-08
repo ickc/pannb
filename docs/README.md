@@ -38,6 +38,34 @@ Pandoc supports ipynb format. What this does is add support of
 
 These 3 filters are implemented as 3 individual functions, so that you can cherry-pick your own combinations (See [API doc](https://ickc.github.io/pannb/api/pannb/)). The command line program `pannb` have all 3 included.
 
+# Figures from a notebook, in another document
+
+`pannb-figure.lua` is a pandoc Lua filter of its own (it needs neither Python nor panflute; pandoc 3.1.1 or later). With [panclude](https://github.com/ickc/panclude), which reads the notebook, a document takes figures from a notebook's outputs:
+
+``` markdown
+![The fit, and its bands](#fig-bands){include="analysis.ipynb"}
+
+::: {include="analysis.ipynb"}
+![Several from one notebook](#fig-pairs){width=80%}
+
+![The same as a bitmap](#fig-bands){type="image/png"}
+:::
+```
+
+``` bash
+pandoc -L panclude.lua -L pannb-figure.lua post.md -o post.html --extract-media=media
+```
+
+panclude puts the notebook's cells in the div (the first form is its shorthand for a div around the image). This filter then gives each image whose target is `#LABEL` the image of that cell's output, and drops the cells: what is left is an ordinary figure, its caption, identifier and attributes those written in the document.
+
+- A cell is named by its identifier (`"id"` in the notebook), by a `#| label: LABEL` line at the top of its code, or by one of its tags; they are tried in that order. Where pandoc is run with `--default-image-extension` (Quarto sets one), its reader adds the extension to `#LABEL` as to any target without one: a label that names no cell is tried again without its extension.
+- An output may come in several formats. `type="image/png"` (the notebook's own name for a format, its MIME type: also `image/svg+xml`, `image/jpeg`, `image/gif`, `application/pdf`) names one. Without it the filter takes the best for the format being written: SVG, PNG, JPEG, GIF, PDF for HTML and most others; PDF, PNG, JPEG first for LaTeX; PNG, JPEG first for docx, odt and pptx.
+- The size the notebook records for the output is kept unless the image gives a `width` or `height`.
+- When there is no such cell, image or format, the image is left as it was, with a warning (`--fail-if-warnings` makes it an error).
+- A notebook included whole, in a div with no such image, is left alone.
+
+The filter reads no file, runs no program and calls no reader: it only rearranges what panclude put in the document, so it is as safe as the document.
+
 # Example
 
 See [example.ipynb](https://github.com/ickc/pannb/blob/main/docs/example.ipynb) for the input notebook and its [output without the filter](https://ickc.github.io/pannb/example/) and [output with the filter](https://ickc.github.io/pannb/example-output/).
